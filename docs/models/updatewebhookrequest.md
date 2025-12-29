@@ -1,0 +1,10 @@
+# UpdateWebhookRequest
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `url`                                                                                  | *Optional[str]*                                                                        | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `events`                                                                               | List[[models.UpdateWebhookRequestEvents](../models/updatewebhookrequestevents.md)]     | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `status`                                                                               | [Optional[models.UpdateWebhookRequestStatus]](../models/updatewebhookrequeststatus.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |

@@ -1,0 +1,10 @@
+# CreateWebhookRequest
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `url`                                                                                  | *str*                                                                                  | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `events`                                                                               | List[[models.Events](../models/events.md)]                                             | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `status`                                                                               | [Optional[models.CreateWebhookRequestStatus]](../models/createwebhookrequeststatus.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |

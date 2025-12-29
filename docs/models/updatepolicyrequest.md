@@ -1,0 +1,11 @@
+# UpdatePolicyRequest
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `name`                                                                               | *Optional[str]*                                                                      | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `description`                                                                        | *OptionalNullable[str]*                                                              | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `status`                                                                             | [Optional[models.UpdatePolicyRequestStatus]](../models/updatepolicyrequeststatus.md) | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `rules`                                                                              | [Optional[models.Rules]](../models/rules.md)                                         | :heavy_minus_sign:                                                                   | N/A                                                                                  |

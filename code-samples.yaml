@@ -1,0 +1,164 @@
+overlay: 1.0.0
+info:
+  title: CodeSamples overlay for python target
+  version: 0.0.0
+actions:
+  - target: $["paths"]["/auth/token"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createToken"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython() as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.auth.create_token(request={\n        \"grant_type\": theneo_srhyo_aegisai_moderation_media_processing_apii_python.GrantType.API_KEY,\n        \"api_key\": \"ak_live_xxxxxxxxxxxxxxxxx\",\n    })\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/files"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "listFiles"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.files.list_files(limit=25)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/files"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createFile"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.files.create_file(purpose=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Purpose.INPUT, mime_type=\"video/mp4\", size_bytes=23849234, filename=\"lecture_clip.mp4\", checksum_sha256=\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", metadata={\n        \"source\": \"qbit-studio\",\n        \"lecture\": \"toc-part-3\",\n    })\n\n    # Handle response\n    print(res)"
+        - "lang": "python"
+          "label": "createFile"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.uploads.create_file(purpose=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Purpose.INPUT, mime_type=\"video/mp4\", size_bytes=23849234, filename=\"lecture_clip.mp4\", checksum_sha256=\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", metadata={\n        \"source\": \"qbit-studio\",\n        \"lecture\": \"toc-part-3\",\n    })\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/files/{fileId}"]["delete"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "deleteFile"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    aegisai_moderation_media_processing_apii_python.files.delete_file(file_id=\"<id>\")\n\n    # Use the SDK ..."
+  - target: $["paths"]["/files/{fileId}"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getFile"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.files.get_file(file_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/health"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getHealth"
+          "source": "from theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython() as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.system.get_health()\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/jobs"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "listJobs"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.jobs.list_jobs(limit=25)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/jobs"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createJob"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.jobs.create_job(type_=theneo_srhyo_aegisai_moderation_media_processing_apii_python.JobType.MODERATE_VIDEO, policy_id=\"pol_01HABCDEF123456789\", priority=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Priority.NORMAL, input_={\n        \"fileId\": \"file_01HVIDEOINPUTABCDEF\",\n        \"sampling\": {\n            \"frameIntervalMs\": 500,\n            \"maxFrames\": 3000,\n        },\n        \"audio\": {\n            \"enabled\": True,\n            \"languageHint\": \"en-US\",\n        },\n        \"output\": {\n            \"includeFindings\": True,\n        },\n    })\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/jobs/{jobId}"]["delete"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "cancelJob"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.jobs.cancel_job(job_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/jobs/{jobId}"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getJob"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.jobs.get_job(job_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/jobs/{jobId}/outputs"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "listJobOutputs"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.jobs.list_job_outputs(job_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/me"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getMe"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.users.get_me()\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/policies"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "listPolicies"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.policies.list_policies(limit=25)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/policies"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createPolicy"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.policies.create_policy(name=\"Default Safety Policy\", rules={\n        \"categories\": [\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.NUDITY,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.SEXUAL,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.VIOLENCE,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.GORE,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.HATE,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.HARASSMENT,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.SELF_HARM,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.DRUGS,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.WEAPONS,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.PROFANITY,\n            theneo_srhyo_aegisai_moderation_media_processing_apii_python.Categories.PII,\n        ],\n        \"thresholds\": {\n            \"nudity\": 0.75,\n            \"sexual\": 0.8,\n            \"violence\": 0.7,\n            \"gore\": 0.6,\n            \"hate\": 0.55,\n            \"harassment\": 0.6,\n            \"self_harm\": 0.5,\n            \"drugs\": 0.65,\n            \"weapons\": 0.7,\n            \"profanity\": 0.7,\n            \"pii\": 0.5,\n        },\n        \"actions\": {\n            \"on_flag\": theneo_srhyo_aegisai_moderation_media_processing_apii_python.OnFlag.BLUR,\n            \"on_review_required\": theneo_srhyo_aegisai_moderation_media_processing_apii_python.OnReviewRequired.QUARANTINE,\n            \"on_unknown\": theneo_srhyo_aegisai_moderation_media_processing_apii_python.OnUnknown.QUARANTINE,\n        },\n    }, description=\"Blocks high-risk content; blurs/mutes medium-risk.\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/policies/{policyId}"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getPolicy"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.policies.get_policy(policy_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/policies/{policyId}"]["patch"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "updatePolicy"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.policies.update_policy(policy_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/reports/moderation"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createModerationReport"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.reports.create_moderation_report(job_id=\"<id>\", format_=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Format.JSON, include_evidence=False, locale=\"en\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/uploads/multipart/{fileId}/complete"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "completeMultipartUpload"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.uploads.complete_multipart_upload(file_id=\"<id>\", upload_id=\"<id>\", parts=[\n        {\n            \"part_number\": 998479,\n            \"etag\": \"<value>\",\n        },\n    ])\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/uploads/multipart/{fileId}/parts"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createMultipartPartUrl"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.uploads.create_multipart_part_url(file_id=\"<id>\", upload_id=\"mpu_01HXYZ...\", part_number=1)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/webhooks"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "listWebhooks"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.webhooks.list_webhooks(limit=25)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/webhooks"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "createWebhook"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.webhooks.create_webhook(url=\"https://experienced-sailor.biz/\", events=[\n        theneo_srhyo_aegisai_moderation_media_processing_apii_python.Events.JOB_SUCCEEDED,\n    ], status=theneo_srhyo_aegisai_moderation_media_processing_apii_python.CreateWebhookRequestStatus.ACTIVE)\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/webhooks/{webhookId}"]["delete"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "deleteWebhook"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    aegisai_moderation_media_processing_apii_python.webhooks.delete_webhook(webhook_id=\"<id>\")\n\n    # Use the SDK ..."
+  - target: $["paths"]["/webhooks/{webhookId}"]["get"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "getWebhook"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.webhooks.get_webhook(webhook_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["/webhooks/{webhookId}"]["patch"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "updateWebhook"
+          "source": "import theneo_srhyo_aegisai_moderation_media_processing_apii_python\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\n\n\nwith AegisaiModerationMediaProcessingApiiPython(\n    security=theneo_srhyo_aegisai_moderation_media_processing_apii_python.Security(\n        bearer_auth=\"<YOUR_BEARER_TOKEN_HERE>\",\n    ),\n) as aegisai_moderation_media_processing_apii_python:\n\n    res = aegisai_moderation_media_processing_apii_python.webhooks.update_webhook(webhook_id=\"<id>\")\n\n    # Handle response\n    print(res)"
+  - target: $["paths"]["jobFailed"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "jobFailed"
+          "source": "from theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python.utils import parse_datetime\n\n\nwith AegisaiModerationMediaProcessingApiiPython() as aegisai_moderation_media_processing_apii_python:\n\n    aegisai_moderation_media_processing_apii_python.job_failed(id=\"evt_01HFAILABCDE1234567\", type_=\"job.failed\", created_at=parse_datetime(\"2025-12-18T06:05:00Z\"), data={\n        \"jobId\": \"job_01HJOBABCDE123456789\",\n        \"status\": \"failed\",\n        \"error\": {\n            \"code\": \"DECODER_ERROR\",\n            \"message\": \"Could not decode input media.\",\n        },\n    })\n\n    # Use the SDK ..."
+  - target: $["paths"]["jobSucceeded"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "python"
+          "label": "jobSucceeded"
+          "source": "from theneo_srhyo_aegisai_moderation_media_processing_apii_python import AegisaiModerationMediaProcessingApiiPython\nfrom theneo_srhyo_aegisai_moderation_media_processing_apii_python.utils import parse_datetime\n\n\nwith AegisaiModerationMediaProcessingApiiPython() as aegisai_moderation_media_processing_apii_python:\n\n    aegisai_moderation_media_processing_apii_python.job_succeeded(id=\"evt_01HSUCCEEDABCDE1234\", type_=\"job.succeeded\", created_at=parse_datetime(\"2025-12-18T06:00:00Z\"), data={\n        \"jobId\": \"job_01HJOBABCDE123456789\",\n        \"status\": \"succeeded\",\n        \"decision\": \"redacted\",\n        \"outputFileIds\": [\n            \"file_01HOUT1ABCDE1234\",\n            \"file_01HOUT2ABCDE1234\",\n        ],\n    })\n\n    # Use the SDK ..."
